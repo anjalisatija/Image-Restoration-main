@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Image Restoration Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .sensor-data, .image-feed { margin: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Real-Time Image Restoration Dashboard</h1>
+
+    <div class="sensor-data">
+        <h2>Sensor Data</h2>
+        <p>Light: <span id="light">--</span></p>
+        <p>Temperature: <span id="temperature">--</span> °C</p>
+        <p>Humidity: <span id="humidity">--</span> %</p>
+    </div>
+
+    <div class="image-feed">
+        <h2>Image Restoration Feed</h2>
+        <img id="input-image" src="" alt="Input Image" width="100%">
+        <img id="deteriorated-image" src="" alt="Deteriorated Image" width="100%">
+        <img id="restored-image" src="" alt="Restored Image" width="100%">
+    </div>
+
+    <script>
+        function fetchSensorData() {
+            fetch('/sensor_data')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('light').innerText = data.light.toFixed(2);
+                    document.getElementById('temperature').innerText = data.temperature.toFixed(2);
+                    document.getElementById('humidity').innerText = data.humidity.toFixed(2);
+                });
+        }
+
+        setInterval(fetchSensorData, 2000);
+
+        function updateImages() {
+            document.getElementById('input-image').src = '/static/input.jpg?rand=' + Math.random();
+            document.getElementById('deteriorated-image').src = '/static/deteriorated.jpg?rand=' + Math.random();
+            document.getElementById('restored-image').src = '/static/restored.jpg?rand=' + Math.random();
+        }
+
+        setInterval(updateImages, 2000);
+    </script>
+</body>
+</html>
